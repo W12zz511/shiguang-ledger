@@ -1,0 +1,14 @@
+node_modules/
+data/*.db
+data/*.db-journal
+data/*.db-wal
+data/*.db-shm
+.env
+.DS_Store
+*.log
+*.zip
+shots/
+.railway-deploy/
+railway-check.png
+docs/ppt-render/
+docs/录屏.mp4

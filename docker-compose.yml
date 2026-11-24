@@ -1,0 +1,17 @@
+services:
+  ledger:
+    build: .
+    container_name: shiguang-ledger
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      AUTH_SECRET: ${AUTH_SECRET:-please-change-this-in-production}
+      DB_FILE: data/ledger.db
+      CORS_ORIGIN: ${CORS_ORIGIN:-*}
+      SEED_DEMO: ${SEED_DEMO:-true}
+    volumes:
+      - ledger-data:/app/data
+
+volumes:
+  ledger-data:
