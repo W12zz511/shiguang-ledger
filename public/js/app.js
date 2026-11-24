@@ -89,6 +89,7 @@ async function renderCurrent() {
   const route = ROUTES[name];
   currentRoute = name;
   ctx.query = query;
+  try { sessionStorage.setItem('sg.lastRoute', name); } catch { /* 隐私模式忽略 */ }
 
   if (viewModule?.destroy) {
     try { viewModule.destroy(); } catch { /* ignore */ }
@@ -182,6 +183,16 @@ function bindShell() {
   $('#nav').addEventListener('click', (e) => { if (e.target.closest('.nav-item')) closeSidebar(); });
 
   window.addEventListener('resize', () => { if (window.innerWidth > 1024) closeSidebar(); });
+
+  // BOM：根据 window.scrollY 控制回到顶部按钮
+  const backTop = $('#backTop');
+  if (backTop) {
+    backTop.innerHTML = icon('arrowUp');
+    const onScroll = () => backTop.classList.toggle('show', window.scrollY > 480);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  }
 
   document.addEventListener('keydown', (e) => {
     if (e.altKey && e.key.toLowerCase() === 'n') {
@@ -346,6 +357,11 @@ async function boot() {
   setUserChrome();
   if (!new URLSearchParams(location.search).get('theme') && store.user.theme) {
     applyTheme(store.user.theme);
+  }
+  // BOM：同一会话内刷新时回到上次访问的页面
+  const lastRoute = sessionStorage.getItem('sg.lastRoute');
+  if (!location.hash && lastRoute && ROUTES[lastRoute]) {
+    history.replaceState(null, '', `#/${lastRoute}`);
   }
   bindShell();
   await renderCurrent();

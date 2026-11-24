@@ -89,6 +89,23 @@
   .cat-picker { max-height: 212px; }
 }
 
+/* 回到顶部 */
+.back-top {
+  position: fixed; right: 28px; bottom: 92px; z-index: 34;
+  width: 42px; height: 42px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--surface); border: 1px solid var(--line);
+  color: var(--muted); box-shadow: var(--shadow);
+  opacity: 0; visibility: hidden; transform: translateY(8px);
+  transition: opacity .25s, transform .25s, visibility .25s, color .2s, border-color .2s;
+}
+.back-top.show { opacity: 1; visibility: visible; transform: none; }
+.back-top:hover { color: var(--brand); border-color: var(--brand); }
+.back-top svg { width: 18px; height: 18px; }
+@media (max-width: 560px) {
+  .back-top { right: 16px; bottom: 78px; width: 38px; height: 38px; }
+}
+
 /* 日 / 月 / 年快捷筛选 */
 .range-presets { display: inline-flex; background: var(--surface-2); border-radius: 10px; padding: 3px; gap: 2px; }
 .range-presets button {

@@ -449,7 +449,7 @@ applyBalance(new.account.id, new.type === 'income' ? new.amount : -new.amount);
 | 变量主题 | 亮/暗两套 CSS 变量 | `style.css`、`ui.js` |
 | JS 基础 | 数组/对象、事件、异步、模块化、防抖 | `public/js/*.js` |
 | DOM | 动态创建/删除节点、事件委托、表单校验、遍历 | `views/*.js`、`ui.js` |
-| BOM | localStorage、Notification、定时器、location/history、print、scrollTo | `ui.js`、`settings.js`、`recurring.js` |
+| BOM | localStorage、sessionStorage、Notification、定时器、location/history、print、scrollY/scrollTo | `ui.js`、`app.js`、`settings.js`、`recurring.js` |
 | 数据库 | 7 张关联表、外键、事务、索引、分页、聚合 | `db/schema.sql`、`server/db.js`、`routes/*.js` |
 | 前后端交互 | RESTful API、Fetch、鉴权、错误处理、CSV/JSON | `public/js/api.js`、`server/routes/*` |
 | 动效 | 轮播、图表动画、拖拽、弹窗、倒计时 | `landing.js`、`charts.js`、`views/categories.js` |
@@ -557,6 +557,7 @@ Nginx 反向代理与 HTTPS 配置、备份脚本见 [`docs/部署指南.md`](do
 - [x] 源代码（Express + SQLite + 原生前端）
 - [x] `README.md`、数据库 SQL（`db/schema.sql`）、`.env.example`
 - [x] 需求文档、数据库设计、接口文档（`docs/`）
+- [x] 原型图与页面结构（`docs/原型图.md`）
 - [x] 在线访问链接：<https://shiguang-ledger-production.up.railway.app>
 - [x] PPT（`docs/拾光账本-课程设计.pptx`）与 PDF（`docs/拾光账本-课程设计.pdf`）
 - [x] 录屏脚本（`docs/录屏脚本.md`，5–10 分钟）
