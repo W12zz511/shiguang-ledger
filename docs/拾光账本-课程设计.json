@@ -2,7 +2,7 @@
   "version": "0.20.3",
   "schemaVersion": 1,
   "deckId": "bd2c51f1-57c4-4836-87ba-4023eb80e585",
-  "revision": 2,
+  "revision": 3,
   "title": "拾光账本 · 个人记账与预算管理",
   "theme": "soft",
   "language": "zh",
@@ -13,7 +13,7 @@
     "textColor": "#10201C",
     "fontFamily": "Microsoft YaHei",
     "name": "拾光账本",
-    "footer": "第 5 组 · Web 程序设计课程设计"
+    "footer": "第 17 组 · Web 程序设计课程设计"
   },
   "assets": {
     "img-dc967a7dca9705d9a15307d55e7d315a341054685f77aa544b30f5404b4842ad": {
@@ -611,12 +611,297 @@
         "name": "拾光账本",
         "footer": "第 5 组 · Web 程序设计课程设计"
       }
+    },
+    {
+      "title": "拾光账本 · 个人记账与预算管理",
+      "theme": "soft",
+      "language": "zh",
+      "motion": true,
+      "slides": [
+        {
+          "layout": "cover",
+          "kicker": "Web 程序设计课程设计 · 第 5 组",
+          "title": "把每一笔花销，过成有数的人生",
+          "subtitle": "拾光账本 · 个人记账与预算管理系统",
+          "text": "",
+          "bullets": [],
+          "notes": "开场 20 秒：自我介绍，说明题目来自「项目 5：个人记账与预算管理」，一句话定位：记得快、看得懂、管得住。",
+          "id": "c6172396-a5bf-4787-b07c-c3a112f70a09"
+        },
+        {
+          "layout": "bullets",
+          "kicker": "",
+          "title": "记账真正的难点，是坚持与复盘",
+          "subtitle": "",
+          "text": "",
+          "bullets": [
+            "记一笔要切三个 App，最后干脆不记",
+            "月底只知道花了很多，不知道花在哪",
+            "预算设了没人提醒，超支后才发现"
+          ],
+          "notes": "用生活化例子开场：早餐 12 块、地铁 6 块，月底只记得「好像没买什么」。引出三个设计目标：低摩擦记录、可视化复盘、预算前置提醒。",
+          "id": "d6a63ce0-b554-4d17-87b3-d8a2bf197bff"
+        },
+        {
+          "layout": "bullets",
+          "kicker": "",
+          "title": "20 项功能，覆盖从记一笔到年度复盘",
+          "subtitle": "",
+          "text": "",
+          "bullets": [
+            "记账 3 秒：金额、分类、保存",
+            "多账户与余额自动对账",
+            "分类图标、颜色与拖拽排序",
+            "总预算 + 分类预算双层控制",
+            "日历、定期账单、秒级倒计时",
+            "JSON / CSV 导入导出与本地快照"
+          ],
+          "notes": "作业要求 15 个功能，我们做了 20+，全部可交互。这里只列 6 条主线，细节在演示与文档中。",
+          "id": "d0cf3a81-54a3-4ff8-ab19-12f0e9c4c218"
+        },
+        {
+          "layout": "bullets",
+          "kicker": "",
+          "title": "原生前端 + 轻量后端，一台服务器跑完整系统",
+          "subtitle": "",
+          "text": "",
+          "bullets": [
+            "浏览器：ES Modules、Fetch、Canvas",
+            "服务端：Express RESTful + Token 鉴权",
+            "数据库：SQLite 7 表，外键 + 事务",
+            "部署：Docker 单容器，数据卷持久化"
+          ],
+          "notes": "强调没有 Vue/React，也没有 ECharts；路由、图表、拖拽全部手写，是为了覆盖 DOM / BOM / Canvas 等课程知识点。",
+          "id": "6897e1e1-9645-4e88-8d9a-bbf200a4b9e5"
+        },
+        {
+          "layout": "table",
+          "kicker": "7 张关联表，让余额、预算与定期账单彼此咬合",
+          "title": "7 张关联表，让余额、预算与定期账单彼此咬合",
+          "rows": [
+            [
+              "表",
+              "作用",
+              "关键约束"
+            ],
+            [
+              "users",
+              "账号与偏好",
+              "用户名唯一"
+            ],
+            [
+              "accounts",
+              "现金 / 银行卡 / 钱包",
+              "余额随流水联动"
+            ],
+            [
+              "categories",
+              "收支分类",
+              "用户 + 名称 + 类型唯一"
+            ],
+            [
+              "transactions",
+              "核心流水",
+              "双外键，金额 > 0"
+            ],
+            [
+              "budgets",
+              "月度预算",
+              "用户 + 分类 + 年月唯一"
+            ],
+            [
+              "recurring_bills",
+              "定期账单",
+              "enabled + next_run 索引"
+            ],
+            [
+              "backups",
+              "快照扩展",
+              "级联删除"
+            ]
+          ],
+          "notes": "重点讲 transactions 的两个外键与 budgets 的 category_id=0 哨兵设计；删除分类时必须先回滚这些流水对账户余额的影响，再级联删除。",
+          "id": "98f44498-d4dd-4486-824f-65758cd87882"
+        },
+        {
+          "layout": "image-right",
+          "kicker": "",
+          "title": "总资产、趋势与分类占比，一屏看清",
+          "subtitle": "",
+          "text": "",
+          "bullets": [
+            "总资产 / 本月收支 / 储蓄率",
+            "每日支出趋势与分类占比",
+            "预算进度与最近账单",
+            "Canvas 手写图表，悬停查数值"
+          ],
+          "notes": "指出红色横幅：预算已用 112.7%，这是预算模块实时计算的结果；再指向折线图与环形图。演示账号内置 270 笔近 5 个月流水。",
+          "image": {
+            "alt": "拾光账本总览页",
+            "fit": "contain",
+            "caption": "总览：资产、预算、趋势与最近账单",
+            "assetId": "img-dc967a7dca9705d9a15307d55e7d315a341054685f77aa544b30f5404b4842ad"
+          },
+          "id": "c4cf0a08-8cbe-4be4-be46-dcc91f23db01"
+        },
+        {
+          "layout": "image-left",
+          "kicker": "",
+          "title": "预算在超支之前介入",
+          "subtitle": "",
+          "text": "",
+          "bullets": [
+            "总预算 + 4 个分类预算",
+            "80% 预警，100% 超支变红",
+            "Notification + 页面内 Toast",
+            "近三月均值给出预算建议"
+          ],
+          "notes": "说明通知权限需要用户手势开启，被拒绝时仍有页面横幅与提醒中心兜底；分类预算只能绑定支出分类。",
+          "image": {
+            "alt": "预算管理页",
+            "fit": "contain",
+            "caption": "总预算 112.7%，分类预算分别预警",
+            "assetId": "img-3a6775ce7a08af7105d0a6e60119bffc80b70f011c638a26d8cba8efe1564499"
+          },
+          "id": "b13782b6-c5bf-4f01-80b9-27e65223e26e"
+        },
+        {
+          "layout": "image-right",
+          "kicker": "",
+          "title": "日历回看节奏，固定账单自动入账",
+          "subtitle": "",
+          "text": "",
+          "bullets": [
+            "月历按天聚合，颜色表热度",
+            "点击某天查看明细并补记",
+            "服务端 60 秒扫描到期账单",
+            "入账、余额、日期在同一事务"
+          ],
+          "notes": "举例：房租 2800 元每月 1 日自动扣；强调幂等与重启补记，单次最多补 24 期。前端倒计时精确到秒。",
+          "image": {
+            "alt": "记账日历页",
+            "fit": "contain",
+            "caption": "按天聚合收支，点击查看明细",
+            "assetId": "img-cb045cabeae3ef975a090a5dd7fc951743afc00cd02ba62f5dcd7fc9565027ec"
+          },
+          "id": "7c872275-1878-4bb7-a394-3729984b779b"
+        },
+        {
+          "layout": "image-left",
+          "kicker": "",
+          "title": "12 个月趋势，让复盘有据可依",
+          "subtitle": "",
+          "text": "",
+          "bullets": [
+            "近 12 个月收支柱状图",
+            "分类占比、排行、星期习惯",
+            "一键导出 CSV / JSON",
+            "DPR 适配、动画与悬停提示"
+          ],
+          "notes": "图表全部自绘，没有引入图表库；CSV 导出带 UTF-8 BOM，Excel 打开不乱码。",
+          "image": {
+            "alt": "统计报表页",
+            "fit": "contain",
+            "caption": "趋势、结构、排行与星期习惯",
+            "assetId": "img-9c9bdefa530d1781eabb17625e5452a860a7a802caf6b08ce3b766b2d5ec2d7a"
+          },
+          "id": "ab93dc43-4fc3-4ed6-bcfc-7d6aa9ac2849"
+        },
+        {
+          "layout": "bullets",
+          "kicker": "",
+          "title": "三个难点，撑起一本可信的账",
+          "subtitle": "",
+          "text": "",
+          "bullets": [
+            "余额一致性：回滚旧值再应用新值",
+            "Canvas 图表：坐标、DPR、命中检测",
+            "多视图同步：全局 store 统一刷新",
+            "定期幂等：事务 + 推进下次日期"
+          ],
+          "notes": "讲一个真实 bug：最初删除账单余额没回滚，后来统一成事务模型；删除分类还要逐笔回滚，否则资产会虚高。",
+          "id": "390e10fd-3783-4e0c-ab61-0c9e90f50175"
+        },
+        {
+          "layout": "bullets",
+          "kicker": "",
+          "title": "从 28 项接口测试到一条命令部署",
+          "subtitle": "",
+          "text": "",
+          "bullets": [
+            "9 组 RESTful 接口，统一错误格式",
+            "28 项接口测试，自动使用独立库",
+            "15 项浏览器 E2E，控制台 0 错误",
+            "Docker + 持久卷，一条命令上线",
+            "scrypt + HMAC，SQL 全参数化"
+          ],
+          "notes": "现场可打开终端跑 npm test；测试会启动独立 smoke.db，不污染演示数据。E2E 用 CDP 驱动真实浏览器逐页检查。",
+          "id": "f56db33b-1fba-4609-8d8e-204251a719c1"
+        },
+        {
+          "layout": "table",
+          "kicker": "5 个人，5 条并行的工作流",
+          "title": "5 个人，5 条并行的工作流",
+          "rows": [
+            [
+              "成员（学号）",
+              "职责",
+              "交付"
+            ],
+            [
+              "王鑫祺 240403011",
+              "架构 / 鉴权 / 部署",
+              "Docker、鉴权、评审"
+            ],
+            [
+              "刘谦 240403043",
+              "数据库与接口",
+              "7 表、CRUD、测试"
+            ],
+            [
+              "郑浩然 240403041",
+              "路由 / 总览 / 图表",
+              "仪表盘、报表、Canvas"
+            ],
+            [
+              "白佳树 240410039",
+              "业务页面",
+              "记账、日历、分类、定期"
+            ],
+            [
+              "陈卓 240410007",
+              "设计 / 文档 / 答辩",
+              "UI、PPT、录屏、README"
+            ]
+          ],
+          "notes": "5 位成员：王鑫祺 240403011（组长/后端）、刘谦 240403043（数据库与接口）、郑浩然 240403041（路由/图表）、白佳树 240410039（业务页面）、陈卓 240410007（UI/文档）。说明接口先行、分支规范、每周两次站会；每人认领一个技术点答辩。",
+          "id": "09a61b3e-5aab-466a-ab77-f3178d28c8bf"
+        },
+        {
+          "layout": "closing",
+          "kicker": "谢谢观看 · 欢迎提问",
+          "title": "把每一笔花销，过成有数的人生",
+          "subtitle": "在线演示 shiguang-ledger-production.up.railway.app · demo / 123456",
+          "text": "",
+          "bullets": [],
+          "notes": "在线演示：https://shiguang-ledger-production.up.railway.app（Railway，已挂载持久卷）。给出在线链接与仓库地址，邀请老师现场操作；准备回答余额一致性、为什么不用框架、测试怎么做。",
+          "id": "af80f03f-afbc-4412-8420-c19e0a5cf6da"
+        }
+      ],
+      "brand": {
+        "primaryColor": "#0D6B5F",
+        "backgroundColor": "#F7F5EF",
+        "textColor": "#10201C",
+        "fontFamily": "Microsoft YaHei",
+        "name": "拾光账本",
+        "footer": "第 5 组 · Web 程序设计课程设计"
+      }
     }
   ],
   "slides": [
     {
       "layout": "cover",
-      "kicker": "Web 程序设计课程设计 · 第 5 组",
+      "kicker": "Web 程序设计课程设计 · 第 17 组",
       "title": "把每一笔花销，过成有数的人生",
       "subtitle": "拾光账本 · 个人记账与预算管理系统",
       "text": "",
@@ -894,7 +1179,7 @@
     "note": "文字尺寸与溢出为静态估算；最终请检查 HTML 放映和 PowerPoint / WPS 实际显示。页脚和页码的小字号不计入正文检查。"
   },
   "artifacts": {
-    "html": "d87103f60716fe7cea508fa81cc20036929cdcb8dc3bb001c41ff317555e999e",
-    "pptx": "93ccbe752dc3a9cb9158ec4c68cf230fab82bdbaed65740068463c8f0f3e2336"
+    "html": "c317f9845ac5ea2619248e0abe8e041592c4018b66a093cf7ffebd690ababb43",
+    "pptx": "1d443641842f6d404d982b4ac0310340979d0b80694d86aebbe6c1ca55ec4423"
   }
 }
