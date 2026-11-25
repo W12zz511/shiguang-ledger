@@ -5,7 +5,7 @@
 
 拾光账本是一个「记得住、看得懂、管得住」的个人记账与预算管理系统。前端不使用任何框架与图表库，所有页面、图表、拖拽与动效均由原生 DOM / Canvas 实现；后端提供完整 RESTful API、登录鉴权与 7 张关联表。
 
-**演示账号：`demo` / `123456`**（已内置 270 笔近 5 个月流水、4 个账户、16 个分类、5 条预算与 4 条定期账单）
+**演示账号：`demo` / `123456`**（已内置 约 250 笔近 5 个月流水、4 个账户、16 个分类、5 条预算与 4 条定期账单）
 
 **在线演示（Railway）**：<https://shiguang-ledger-production.up.railway.app>  
 已挂载 500MB 持久卷 `/app/data`，重新部署后数据仍在；HTTPS 由 Railway 自动提供。
@@ -462,7 +462,7 @@ applyBalance(new.account.id, new.type === 'income' ? new.amount : -new.amount);
 
 ```bash
 npm test        # 28 项后端接口断言，自动使用独立数据库
-npm run e2e     # 15 项浏览器断言（需先 npm start）
+npm run e2e     # 18 项浏览器断言（需先 npm start）
 ```
 
 `npm test` 覆盖：健康检查、未登录拦截、注册初始化、账单增删改查与余额回滚、筛选、预算、定期入账、CSV/JSON 导入导出、删除分类余额回滚、汇率、注销。
