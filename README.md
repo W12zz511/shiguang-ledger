@@ -462,12 +462,12 @@ applyBalance(new.account.id, new.type === 'income' ? new.amount : -new.amount);
 
 ```bash
 npm test        # 28 项后端接口断言，自动使用独立数据库
-npm run e2e     # 18 项浏览器断言（需先 npm start）
+npm run e2e     # 21 项浏览器断言（需先 npm start）
 ```
 
 `npm test` 覆盖：健康检查、未登录拦截、注册初始化、账单增删改查与余额回滚、筛选、预算、定期入账、CSV/JSON 导入导出、删除分类余额回滚、汇率、注销。
 
-`npm run e2e` 通过 Chrome DevTools Protocol 驱动本机 Edge/Chrome，逐页渲染 9 个视图、打开记账弹窗、真实新增并删除一笔账单、切换深色模式与移动端，并收集控制台异常。最近一次结果：**15 项全部通过，页面错误 0**。
+`npm run e2e` 通过 Chrome DevTools Protocol 驱动本机 Edge/Chrome，逐页渲染 9 个视图、打开记账弹窗、真实新增并删除一笔账单、切换深色模式与移动端，并收集控制台异常。最近一次结果：**21 项全部通过，页面错误 0**。
 
 ### 9.2 手工验收清单
 
