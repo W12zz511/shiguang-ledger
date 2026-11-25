@@ -608,10 +608,15 @@ h2 { font-size: 21px; }
 .chart-wrap { position: relative; }
 .chart-tip {
   border-radius: 12px;
-  border-color: color-mix(in srgb, var(--line) 78%, transparent);
+  border: 1px solid color-mix(in srgb, var(--line-strong) 80%, transparent);
+  color: var(--ink);
+  background: color-mix(in srgb, var(--surface) 96%, transparent);
   box-shadow: var(--shadow);
   backdrop-filter: blur(12px);
-  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  font-size: 12px;
+  line-height: 1.5;
+  padding: 7px 11px;
+  font-weight: 600;
 }
 .donut-wrap { filter: drop-shadow(0 16px 30px rgba(18, 33, 29, .12)); }
 
