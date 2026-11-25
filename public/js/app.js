@@ -49,7 +49,7 @@ function renderNav() {
   nav.innerHTML = NAV_GROUPS.map((group) => `
     <div class="nav-label">${group.label}</div>
     ${group.items.map(([key, label]) => `
-      <a class="nav-item" href="#/${key}" data-route="${key}">
+      <a class="nav-item" href="#/${key}" data-route="${key}" title="${label}">
         ${icon(key === 'dashboard' ? 'dashboard' : key === 'transactions' ? 'list' : key, 18)}
         <span>${label}</span>
       </a>`).join('')}
@@ -58,6 +58,7 @@ function renderNav() {
 
 function markActive(route) {
   $$('.nav-item').forEach((a) => a.classList.toggle('active', a.dataset.route === route));
+  $$('.mobile-nav-item[data-route]').forEach((a) => a.classList.toggle('active', a.dataset.route === route));
 }
 
 function updateMonthLabel() {
@@ -141,6 +142,27 @@ function bindShell() {
   $('#fabIcon').innerHTML = icon('plus');
   $('#monthPrev').innerHTML = icon('left');
   $('#monthNext').innerHTML = icon('right');
+  $('#sidebarToggle').innerHTML = icon('left');
+
+  // 移动端快捷导航图标
+  $$('.mobile-nav [data-icon]').forEach((node) => { node.innerHTML = icon(node.dataset.icon, 20); });
+  $('#mobileAdd').innerHTML = icon('plus', 22);
+  $('#mobileMore')?.addEventListener('click', () => {
+    $('#sidebar').classList.add('open');
+    $('#sidebarMask').classList.add('show');
+  });
+
+  // 侧边栏折叠（桌面端），偏好保存在 localStorage
+  const shell = $('#appShell');
+  const collapseKey = 'sg.sidebarCollapsed';
+  const setCollapsed = (collapsed) => {
+    shell.classList.toggle('collapsed', collapsed);
+    $('#sidebarToggle').setAttribute('aria-label', collapsed ? '展开侧边栏' : '收起侧边栏');
+    $('#sidebarToggle').setAttribute('title', collapsed ? '展开侧边栏' : '收起侧边栏');
+    try { localStorage.setItem(collapseKey, collapsed ? '1' : '0'); } catch { /* ignore */ }
+  };
+  setCollapsed(localStorage.getItem(collapseKey) === '1');
+  $('#sidebarToggle').addEventListener('click', () => setCollapsed(!shell.classList.contains('collapsed')));
 
   syncThemeIcon();
   $('#themeBtn').addEventListener('click', () => {
@@ -170,6 +192,7 @@ function bindShell() {
   $('#userChip').addEventListener('click', openUserMenu);
   $('#sideAdd').addEventListener('click', () => openTxModal({ onSaved: () => renderCurrent() }));
   $('#fabAdd').addEventListener('click', () => openTxModal({ onSaved: () => renderCurrent() }));
+  $('#mobileAdd').addEventListener('click', () => openTxModal({ onSaved: () => renderCurrent() }));
 
   $('#menuBtn').addEventListener('click', () => {
     $('#sidebar').classList.add('open');
@@ -195,6 +218,10 @@ function bindShell() {
   }
 
   document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      $('#searchBtn')?.click();
+    }
     if (e.altKey && e.key.toLowerCase() === 'n') {
       e.preventDefault();
       openTxModal({ onSaved: () => renderCurrent() });

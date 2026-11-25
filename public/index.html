@@ -9,6 +9,7 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/css/style.css">
   <link rel="stylesheet" href="/css/extras.css">
+  <link rel="stylesheet" href="/css/theme-v2.css">
 </head>
 <body class="landing">
   <div class="landing-bg"></div>
@@ -25,11 +26,22 @@
       <a href="#trust">数据</a>
       <a href="#faq">问答</a>
     </nav>
+    <button class="landing-menu-btn" id="landingMenuBtn" aria-label="打开导航" aria-expanded="false">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
     <div class="row" style="gap:10px">
       <button class="btn btn-ghost" id="navLogin">登录</button>
       <a class="btn btn-primary" href="#register" id="navStart">开始记账</a>
     </div>
   </header>
+
+  <div class="landing-menu" id="landingMenu">
+    <a href="#features">功能</a>
+    <a href="#showcase">产品亮点</a>
+    <a href="#trust">数据安全</a>
+    <a href="#faq">常见问题</a>
+    <button id="menuLogin">登录 / 注册</button>
+  </div>
 
   <main>
     <section class="hero">
@@ -84,7 +96,7 @@
 
     <section class="section" id="showcase">
       <div class="section-head">
-        <div>
+        <div data-chapter="01">
           <span class="tag">PRODUCT TOUR</span>
           <h2>三个瞬间，决定你会不会坚持记账</h2>
           <p>从记一笔到看懂一个月，拾光账本把复杂的财务动作压缩成几次点击。</p>
@@ -162,80 +174,151 @@
         </div>
       </div>
       <div class="carousel-dots" id="carDots"></div>
+      <div class="carousel-progress">
+        <span><i id="carProgressBar"></i></span>
+        <b id="carIndex">01 / 03</b>
+      </div>
     </section>
 
     <section class="section" id="real">
       <div class="section-head">
-        <div>
+        <div data-chapter="02">
           <span class="tag">PRODUCT</span>
           <h2>一眼看清你的财务全貌</h2>
           <p>总览、账单、日历、预算、报表与设置，桌面和手机都能顺手使用。</p>
         </div>
       </div>
-      <figure class="screenshot-frame">
-        <img src="/assets/dashboard-preview.png" alt="拾光账本工作台总览界面截图" width="1440" height="900" loading="lazy">
-        <figcaption>拾光账本 · 总览工作台（演示账号 demo / 123456）</figcaption>
-      </figure>
+      <div class="shot-wrap">
+        <div class="browser-frame">
+          <div class="browser-bar">
+            <span class="browser-dots"><i></i><i></i><i></i></span>
+            <span class="browser-address">shiguang.local / dashboard · 2026 年 11 月</span>
+            <span class="browser-live">● LIVE</span>
+          </div>
+          <img src="/assets/dashboard-preview.png" alt="拾光账本工作台总览界面截图" width="1440" height="900">
+        </div>
+        <div class="shot-badge one"><b>257</b><span>笔流水</span></div>
+        <div class="shot-badge two"><b>4</b><span>个账户</span></div>
+        <div class="shot-badge three"><b>105%</b><span>预算使用</span></div>
+      </div>
+      <p class="shot-caption">拾光账本 · 总览工作台（演示账号 demo / 123456）</p>
     </section>
 
     <section class="section" id="features">
       <div class="section-head">
-        <div>
+        <div data-chapter="03">
           <span class="tag">FEATURES</span>
           <h2>22 项功能，覆盖从记一笔到年度复盘</h2>
           <p>常用动作都有顺手的位置，细节藏在每一次点击里。</p>
         </div>
       </div>
-      <div class="feature-grid">
+      <div class="bento">
+        <article class="feature large">
+          <div class="bento-copy">
+            <div class="f-ico">🎯</div>
+            <h3>预算与提醒</h3>
+            <p>总预算与分类预算双层控制，80% 预警、100% 超支，页面横幅与系统通知一起兜底。</p>
+          </div>
+          <div class="bento-art">
+            <div class="mini-row"><span>餐饮</span><i><b style="width:72%"></b></i><em>72%</em></div>
+            <div class="mini-row"><span>购物</span><i><b style="width:88%"></b></i><em>88%</em></div>
+            <div class="mini-row"><span>娱乐</span><i><b style="width:105%"></b></i><em>105%</em></div>
+          </div>
+        </article>
         <article class="feature"><div class="f-ico">👛</div><h3>多账户管理</h3><p>现金、银行卡、信用卡、电子钱包，总资产实时汇总。</p></article>
-        <article class="feature"><div class="f-ico">🎯</div><h3>预算与提醒</h3><p>总预算 + 分类预算，80% 预警、100% 超支，Notification 推送。</p></article>
-        <article class="feature"><div class="f-ico">📊</div><h3>清晰图表</h3><p>折线、环形与柱状图，带入场动画与悬停提示，趋势和占比一眼看懂。</p></article>
         <article class="feature"><div class="f-ico">🗓️</div><h3>日历记账</h3><p>月历按天汇总收支，点开任意一天查看与补记。</p></article>
+        <article class="feature large">
+          <div class="bento-copy">
+            <div class="f-ico">📊</div>
+            <h3>清晰图表</h3>
+            <p>折线、环形与柱状图，带入场动画与悬停提示，12 个月趋势和分类占比一眼看懂。</p>
+          </div>
+          <div class="mini-chart" aria-hidden="true">
+            <svg viewBox="0 0 420 100" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="miniGradient" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="var(--brand)" stop-opacity=".28"/>
+                  <stop offset="1" stop-color="var(--brand)" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <path class="area" d="M0,82 C36,74 52,58 86,62 C122,66 136,38 172,44 C208,50 224,26 258,34 C294,42 312,18 344,24 C376,30 396,12 420,16 L420,100 L0,100 Z"/>
+              <path class="line" d="M0,82 C36,74 52,58 86,62 C122,66 136,38 172,44 C208,50 224,26 258,34 C294,42 312,18 344,24 C376,30 396,12 420,16"/>
+            </svg>
+          </div>
+        </article>
         <article class="feature"><div class="f-ico">🔁</div><h3>定期账单</h3><p>房租、会员、工资按周 / 月 / 年自动入账，带秒级倒计时。</p></article>
         <article class="feature"><div class="f-ico">🔍</div><h3>组合筛选</h3><p>关键词、分类、账户、日期、金额区间与排序，分页展示。</p></article>
         <article class="feature"><div class="f-ico">📥</div><h3>导入导出</h3><p>JSON 完整备份，CSV 兼容 Excel，导入自动建分类与账户。</p></article>
         <article class="feature"><div class="f-ico">🌙</div><h3>深色模式</h3><p>一键切换明暗主题，偏好自动保存，夜里看账也不刺眼。</p></article>
+        <article class="feature"><div class="f-ico">🛟</div><h3>数据备份</h3><p>重要节点手动留一份快照，误删或换设备时可以恢复。</p></article>
+        <article class="feature"><div class="f-ico">📱</div><h3>移动端</h3><p>手机浏览器也能记账、看预算，侧边栏自动收进抽屉。</p></article>
       </div>
     </section>
 
     <section class="section" id="trust">
       <div class="section-head">
-        <div>
+        <div data-chapter="04">
           <span class="tag">YOUR DATA</span>
           <h2>你的数据，始终由你掌控</h2>
           <p>不锁定格式，也不藏在黑盒里。随时导出、备份，换设备也能带走。</p>
         </div>
       </div>
-      <div class="grid grid-3">
-        <article class="feature"><div class="f-ico">📦</div><h3>完整导出</h3><p>一键导出 JSON 与 CSV，账单、账户、分类、预算都能带走。</p></article>
-        <article class="feature"><div class="f-ico">🛟</div><h3>本地快照</h3><p>重要节点手动备份，误删或换设备时可以快速恢复。</p></article>
-        <article class="feature"><div class="f-ico">🔒</div><h3>账号隔离</h3><p>每个账号的数据独立存储，登录后只能看到自己的账本。</p></article>
+      <div class="trust-flow">
+        <article class="trust-step">
+          <span class="step-no">01 / EXPORT</span>
+          <h3>完整导出</h3>
+          <p>一键导出 JSON 与 CSV，账单、账户、分类、预算都能带走，不锁定在某个平台里。</p>
+        </article>
+        <div class="trust-link" aria-hidden="true"></div>
+        <article class="trust-step">
+          <span class="step-no">02 / BACKUP</span>
+          <h3>本地快照</h3>
+          <p>重要节点手动备份，误删或换设备时可以快速恢复；每份快照都能看到大小和时间。</p>
+        </article>
+        <div class="trust-link" aria-hidden="true"></div>
+        <article class="trust-step">
+          <span class="step-no">03 / PRIVATE</span>
+          <h3>账号隔离</h3>
+          <p>每个账号的数据独立存储，登录后只能看到自己的账本，密码只保存加密后的结果。</p>
+        </article>
       </div>
     </section>
 
     <section class="section" id="faq">
       <div class="section-head">
-        <div>
+        <div data-chapter="05">
           <span class="tag">FAQ</span>
           <h2>开始之前，你可能想知道</h2>
           <p>关于使用、数据和隐私，先把常见问题说清楚。</p>
         </div>
       </div>
-      <div class="feature-grid">
-        <article class="feature"><div class="f-ico">💡</div><h3>需要付费吗？</h3><p>当前版本可以直接注册使用，也可以先用演示账号体验全部功能。</p></article>
-        <article class="feature"><div class="f-ico">🔐</div><h3>数据安全吗？</h3><p>密码加密存储，账号之间数据隔离，账单支持随时导出和备份。</p></article>
-        <article class="feature"><div class="f-ico">📱</div><h3>手机上能用吗？</h3><p>支持桌面和手机浏览器，侧边栏会自动收起，表格可以横向浏览。</p></article>
-        <article class="feature"><div class="f-ico">📥</div><h3>可以导入旧账吗？</h3><p>支持 JSON / CSV 导入，系统会自动补齐分类和账户，不用从头录。</p></article>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>需要付费吗？</summary>
+          <p>当前版本可以直接注册使用，也可以先用演示账号体验全部功能，不需要绑定支付方式。</p>
+        </details>
+        <details class="faq-item">
+          <summary>数据安全吗？</summary>
+          <p>密码只保存加密后的哈希，账号之间的数据互相隔离；账单支持随时导出和本地快照，重要数据不会只留在某个设备里。</p>
+        </details>
+        <details class="faq-item">
+          <summary>手机上能用吗？</summary>
+          <p>支持桌面和手机浏览器。窄屏下侧边栏会收进抽屉，底部提供总览、明细、记一笔、预算和更多入口，表格可以横向浏览。</p>
+        </details>
+        <details class="faq-item">
+          <summary>可以导入旧账吗？</summary>
+          <p>支持 JSON / CSV 导入，系统会自动补齐分类和账户，不用从第一笔开始重录。</p>
+        </details>
       </div>
     </section>
 
     <section class="section">
-      <div style="background:linear-gradient(135deg,#0e6f63,#083d36);border-radius:28px;padding:48px;color:#eafaf5;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;box-shadow:0 30px 60px -40px rgba(9,71,62,.9)">
+      <div class="cta-panel">
         <div>
-          <h2 style="font-family:var(--serif);font-size:32px;margin-bottom:8px">今天就开始，给钱一个去处</h2>
-          <p style="opacity:.75;font-size:14px">注册只要 10 秒，演示账号里已经准备好一份完整账本。</p>
+          <h2>今天就开始，<span>给钱一个去处</span></h2>
+          <p>注册只要 10 秒，演示账号里已经准备好一份完整账本。</p>
         </div>
-        <div class="row" style="gap:10px">
+        <div class="row" style="gap:10px;position:relative;z-index:1">
           <button class="btn btn-lg" id="ctaDemo" style="background:rgba(255,255,255,.14);border-color:transparent;color:#fff">体验演示</button>
           <a class="btn btn-lg" href="#register" style="background:#eafaf5;color:#07362f;border-color:transparent">创建我的账本</a>
         </div>
@@ -245,12 +328,35 @@
 
   <footer class="landing-footer">
     <div class="landing-footer-inner">
-      <div class="row" style="gap:10px">
-        <span class="brand-mark" style="width:30px;height:30px;font-size:15px">拾</span>
-        <div><b style="color:var(--ink)">拾光账本</b><div>个人记账与预算管理</div></div>
+      <div class="footer-brand">
+        <div class="row" style="gap:10px">
+          <span class="brand-mark" style="width:30px;height:30px;font-size:15px">拾</span>
+          <div><b style="color:var(--ink)">拾光账本</b><div>个人记账与预算管理</div></div>
+        </div>
+        <p>把记账、预算和复盘放在一个安静的工作台里。</p>
       </div>
-      <div>数据可导出 · 无广告 · 持续更新</div>
-      <div>© 2026 拾光账本</div>
+      <div class="footer-col">
+        <b>产品</b>
+        <a href="#features">功能</a>
+        <a href="#showcase">产品亮点</a>
+        <a href="#real">界面预览</a>
+      </div>
+      <div class="footer-col">
+        <b>数据</b>
+        <a href="#trust">数据安全</a>
+        <a href="#faq">导入导出</a>
+        <a href="#faq">常见问题</a>
+      </div>
+      <div class="footer-col">
+        <b>关于</b>
+        <a href="#faq">使用说明</a>
+        <a href="#register">创建账本</a>
+        <a href="#login">登录</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 拾光账本</span>
+      <span class="footer-status">服务正常 · 数据可导出</span>
     </div>
   </footer>
 

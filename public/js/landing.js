@@ -112,6 +112,25 @@ $('#navStart')?.addEventListener('click', (e) => { e.preventDefault(); openAuth(
 $('#heroStart')?.addEventListener('click', (e) => { e.preventDefault(); openAuth('register'); });
 $('#demoEnter')?.addEventListener('click', demoLogin);
 $('#ctaDemo')?.addEventListener('click', demoLogin);
+
+/* ------------------------------ 移动端菜单 ------------------------------ */
+const landingMenu = $('#landingMenu');
+const landingMenuBtn = $('#landingMenuBtn');
+const setLandingMenu = (open) => {
+  landingMenu?.classList.toggle('open', open);
+  landingMenuBtn?.setAttribute('aria-expanded', String(open));
+};
+landingMenuBtn?.addEventListener('click', (e) => {
+  e.stopPropagation();
+  setLandingMenu(!landingMenu?.classList.contains('open'));
+});
+landingMenu?.addEventListener('click', (e) => {
+  if (e.target.closest('a, button')) setLandingMenu(false);
+});
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('#landingMenu, #landingMenuBtn')) setLandingMenu(false);
+});
+$('#menuLogin')?.addEventListener('click', () => openAuth(session.token ? 'login' : 'register'));
 $$('a[href="#register"]').forEach((a) => a.addEventListener('click', (e) => {
   e.preventDefault();
   openAuth('register');
@@ -153,6 +172,10 @@ function go(next) {
   index = (next + slides.length) % slides.length;
   track.style.transform = `translateX(-${index * 100}%)`;
   $$('#carDots button').forEach((b, i) => b.classList.toggle('active', i === index));
+  const bar = $('#carProgressBar');
+  const label = $('#carIndex');
+  if (bar) bar.style.width = `${((index + 1) / slides.length) * 100}%`;
+  if (label) label.textContent = `${String(index + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
 }
 
 function restartAuto() {
@@ -162,6 +185,7 @@ function restartAuto() {
 
 if (slides.length) {
   buildDots();
+  go(0);
   restartAuto();
   $('#carPrev')?.addEventListener('click', () => { go(index - 1); restartAuto(); });
   $('#carNext')?.addEventListener('click', () => { go(index + 1); restartAuto(); });
@@ -224,4 +248,27 @@ if ('IntersectionObserver' in window) {
     });
   }, { threshold: 0.12 });
   revealTargets.forEach((node) => ro.observe(node));
+}
+
+/* ------------------------------ FAQ 手风琴 ------------------------------ */
+const faqItems = $$('.faq-item');
+faqItems.forEach((item) => {
+  item.addEventListener('toggle', () => {
+    if (!item.open) return;
+    faqItems.forEach((other) => { if (other !== item) other.open = false; });
+  });
+});
+
+/* ------------------------------ Hero 视差 ------------------------------ */
+const preview = $('#previewCard');
+const hero = $('.hero');
+const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+if (preview && hero && canHover && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  hero.addEventListener('pointermove', (e) => {
+    const rect = hero.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    preview.style.transform = `rotateY(${(-5 + x * 4).toFixed(2)}deg) rotateX(${(2 - y * 3).toFixed(2)}deg) translateY(-2px)`;
+  });
+  hero.addEventListener('pointerleave', () => { preview.style.transform = ''; });
 }

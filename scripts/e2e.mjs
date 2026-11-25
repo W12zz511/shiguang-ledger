@@ -173,22 +173,40 @@ async function main() {
     return data.items.length;
   })()`);
   check('清理测试账单', cleaned >= 1, `删除 ${cleaned} 条`);
+  // 重新加载，让账户余额缓存与数据库一致，后续截图使用真实总资产
+  await evaluate(`location.reload()`);
+  await sleep(3000);
 
-  // 深色模式
+  // 深色模式（先归一化为浅色，避免系统主题影响断言）
   await evaluate(`location.hash = '#/dashboard'`);
   await sleep(900);
+  if (await evaluate(`document.documentElement.dataset.theme === 'dark'`)) {
+    await evaluate(`document.querySelector('#themeBtn').click()`);
+    await sleep(1200);
+  }
   await evaluate(`document.querySelector('#themeBtn').click()`);
-  await sleep(1400);
+  await sleep(2500);
   check('深色模式生效', await evaluate(`document.documentElement.dataset.theme === 'dark'`));
   await shot('dashboard-dark.png');
 
   // 恢复浅色并切换移动端
   await evaluate(`document.querySelector('#themeBtn').click()`);
   await sleep(1200);
+
+  // 桌面侧边栏折叠
+  await evaluate(`document.querySelector('#sidebarToggle').click()`);
+  await sleep(900);
+  check('侧边栏折叠', await evaluate(`document.querySelector('#appShell').classList.contains('collapsed')`));
+  await shot('dashboard-collapsed.png');
+  await evaluate(`document.querySelector('#sidebarToggle').click()`);
+  await sleep(350);
+
   await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
   await sleep(800);
   await shot('dashboard-mobile.png');
   check('移动端侧边栏收起', await evaluate(`getComputedStyle(document.querySelector('.sidebar')).transform !== 'none'`));
+  check('移动端底部导航显示', await evaluate(`getComputedStyle(document.querySelector('#mobileNav')).display !== 'none'`));
+  check('移动端快捷记账按钮可见', await evaluate(`document.querySelector('#mobileAdd').getBoundingClientRect().height > 0`));
 
   console.log(`\n页面错误: ${errors.length}`);
   errors.slice(0, 10).forEach((e) => console.log('  ' + e));
