@@ -210,7 +210,7 @@ if ('IntersectionObserver' in window) {
 
 /* ------------------------------ 滚动显现 ------------------------------ */
 if ('IntersectionObserver' in window) {
-  const revealTargets = $$('.feature, .section-head, .slide, .stack-pill');
+  const revealTargets = $$('.feature, .section-head, .carousel');
   revealTargets.forEach((node, i) => {
     node.classList.add('reveal');
     node.style.transitionDelay = `${Math.min(i % 4, 3) * 60}ms`;

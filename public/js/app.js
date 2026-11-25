@@ -188,7 +188,7 @@ function bindShell() {
   const backTop = $('#backTop');
   if (backTop) {
     backTop.innerHTML = icon('arrowUp');
-    const onScroll = () => backTop.classList.toggle('show', window.scrollY > 480);
+    const onScroll = () => backTop.classList.toggle('show', window.scrollY > 240);
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
     backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));

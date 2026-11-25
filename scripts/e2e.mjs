@@ -135,12 +135,13 @@ async function main() {
   // 记账弹窗 + 新建 + 删除（真实写库）
   await goHash('#/dashboard');
   check('sessionStorage 记录当前路由', await evaluate(`sessionStorage.getItem('sg.lastRoute') === 'dashboard'`));
-  await evaluate(`window.scrollTo(0, document.body.scrollHeight)`);
+  await evaluate(`(() => { const d = document.createElement('div'); d.id = 'scrollProbe'; d.style.height = '1200px'; document.querySelector('#view').appendChild(d); window.scrollTo(0, document.body.scrollHeight); window.dispatchEvent(new Event('scroll')); })()`);
   await sleep(400);
   check('回到顶部按钮随 scrollY 显示', await evaluate(`document.querySelector('#backTop').classList.contains('show')`));
   await evaluate(`document.querySelector('#backTop').click()`);
   await sleep(900);
   check('回到顶部生效', await evaluate(`window.scrollY < 80`));
+  await evaluate(`document.querySelector('#scrollProbe')?.remove()`);
 
   await evaluate(`document.querySelector('#fabAdd').click()`);
   await sleep(600);

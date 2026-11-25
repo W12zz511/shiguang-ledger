@@ -38,7 +38,7 @@ export async function render(root, ctx) {
 
   root.innerHTML = `
     <div class="page-head">
-      <div><h2>偏好与数据</h2><p>偏好、数据与工具都在这里。所有数据默认保存在本机的 SQLite 中。</p></div>
+      <div><h2>偏好与数据</h2><p>偏好、数据与工具都在这里。所有数据默认保存在你的账号中，只有登录后可见。</p></div>
       <div class="page-actions"><span class="chip chip-brand">v1.0.0</span></div>
     </div>
 
@@ -138,10 +138,10 @@ export async function render(root, ctx) {
       <div class="row-between" style="flex-wrap:wrap;gap:12px">
         <div>
           <div class="card-title">关于拾光账本</div>
-          <p class="card-sub">HTML5 + CSS3 + 原生 JavaScript（ES Modules）+ Express + SQLite · 7 张关联表 · RESTful API</p>
+          <p class="card-sub">安静、清晰的个人记账与预算管理工具。数据可随时导出，偏好会跟随账号保存。</p>
         </div>
         <div class="row" style="gap:8px">
-          <span class="chip">DOM</span><span class="chip">BOM</span><span class="chip">Canvas</span><span class="chip">Fetch</span><span class="chip">Notification</span><span class="chip">localStorage</span>
+          <span class="chip">多账户</span><span class="chip">预算提醒</span><span class="chip">日历</span><span class="chip">定期账单</span><span class="chip">数据导出</span><span class="chip">深色模式</span>
         </div>
       </div>
     </section>`;

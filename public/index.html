@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f7f5ef">
-  <meta name="description" content="拾光账本 —— 个人记账与预算管理系统。多账户、分类预算、Canvas 图表、日历记账与定期账单，原生 JavaScript + Express + SQLite。">
+  <meta name="description" content="拾光账本 —— 安静、清晰的个人记账与预算管理工具。多账户、分类预算、日历视图、定期账单与可视化报表，帮你把每一笔花销放回它该在的位置。">
   <title>拾光账本 · 把每一笔花销，过成有数的人生</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/css/style.css">
@@ -22,8 +22,8 @@
     <nav class="landing-links">
       <a href="#features">功能</a>
       <a href="#showcase">亮点</a>
-      <a href="#stack">技术</a>
-      <a href="#plan">交付计划</a>
+      <a href="#trust">数据</a>
+      <a href="#faq">问答</a>
     </nav>
     <div class="row" style="gap:10px">
       <button class="btn btn-ghost" id="navLogin">登录</button>
@@ -35,22 +35,22 @@
     <section class="hero">
       <div>
         <div class="hero-eyebrow">
-          <span class="chip chip-brand">Web 程序设计课程设计</span>
-          <span class="chip chip-outline">第 17 组 · 5 人团队</span>
+          <span class="chip chip-brand">个人记账 · 预算管理</span>
+          <span class="chip chip-outline">数据可导出 · 无广告</span>
         </div>
         <h1>把每一笔花销，<br>过成<em>有数</em>的人生</h1>
         <p class="hero-lead">
-          拾光账本是一个「记得住、看得懂、管得住」的个人记账与预算系统。
-          多账户、分类预算、日历视图与手写 Canvas 图表，全部用原生 JavaScript 完成。
+          拾光账本把记账、预算和复盘放在一个安静的工作台里。
+          多账户、分类预算、日历视图与清晰的图表，帮你把每一笔花销放回它该在的位置。
         </p>
         <div class="hero-actions">
           <a class="btn btn-primary btn-lg" href="#register" id="heroStart">免费创建账本</a>
           <button class="btn btn-lg" id="demoEnter">一键体验演示账号</button>
         </div>
         <div class="hero-meta">
-          <div><b data-count="20">20+</b><span>核心功能</span></div>
-          <div><b data-count="7">7+</b><span>关联数据表</span></div>
-          <div><b data-count="100" data-suffix="%">100%</b><span>原生 JS 实现</span></div>
+          <div><b data-count="3" data-suffix=" 秒">3 秒</b><span>完成一笔</span></div>
+          <div><b data-count="9" data-suffix=" 个">9 个</b><span>功能页面</span></div>
+          <div><b data-count="100" data-suffix="%">100%</b><span>数据可导出</span></div>
         </div>
       </div>
 
@@ -147,7 +147,7 @@
             <div>
               <span class="kicker">03 · 洞察</span>
               <h3>让数据替你复盘</h3>
-              <p>Canvas 手写折线图、环形图与柱状图，不依赖任何图表库。12 个月趋势、分类占比、星期消费习惯一目了然。</p>
+              <p>清晰的折线图、环形图与柱状图，把 12 个月趋势、分类占比和星期消费习惯放在一屏里。</p>
               <ul>
                 <li>鼠标悬停查看具体数值</li>
                 <li>深色模式自动换色</li>
@@ -167,9 +167,9 @@
     <section class="section" id="real">
       <div class="section-head">
         <div>
-          <span class="tag">REAL PRODUCT</span>
-          <h2>不是效果图，是现在就能打开的界面</h2>
-          <p>总览、账单、日历、预算、报表与设置，共 9 个页面，桌面与手机都能用。</p>
+          <span class="tag">PRODUCT</span>
+          <h2>一眼看清你的财务全貌</h2>
+          <p>总览、账单、日历、预算、报表与设置，桌面和手机都能顺手使用。</p>
         </div>
       </div>
       <figure class="screenshot-frame">
@@ -182,54 +182,50 @@
       <div class="section-head">
         <div>
           <span class="tag">FEATURES</span>
-          <h2>一个账本，覆盖记账的全部动线</h2>
-          <p>18 项功能，全部可交互；每一条都能在代码与数据库里找到落点。</p>
+          <h2>22 项功能，覆盖从记一笔到年度复盘</h2>
+          <p>常用动作都有顺手的位置，细节藏在每一次点击里。</p>
         </div>
       </div>
       <div class="feature-grid">
         <article class="feature"><div class="f-ico">👛</div><h3>多账户管理</h3><p>现金、银行卡、信用卡、电子钱包，总资产实时汇总。</p></article>
         <article class="feature"><div class="f-ico">🎯</div><h3>预算与提醒</h3><p>总预算 + 分类预算，80% 预警、100% 超支，Notification 推送。</p></article>
-        <article class="feature"><div class="f-ico">📊</div><h3>Canvas 图表</h3><p>手写折线、环形、柱状图，带入场动画与悬停提示，无第三方库。</p></article>
+        <article class="feature"><div class="f-ico">📊</div><h3>清晰图表</h3><p>折线、环形与柱状图，带入场动画与悬停提示，趋势和占比一眼看懂。</p></article>
         <article class="feature"><div class="f-ico">🗓️</div><h3>日历记账</h3><p>月历按天汇总收支，点开任意一天查看与补记。</p></article>
         <article class="feature"><div class="f-ico">🔁</div><h3>定期账单</h3><p>房租、会员、工资按周 / 月 / 年自动入账，带秒级倒计时。</p></article>
         <article class="feature"><div class="f-ico">🔍</div><h3>组合筛选</h3><p>关键词、分类、账户、日期、金额区间与排序，分页展示。</p></article>
         <article class="feature"><div class="f-ico">📥</div><h3>导入导出</h3><p>JSON 完整备份，CSV 兼容 Excel，导入自动建分类与账户。</p></article>
-        <article class="feature"><div class="f-ico">🌙</div><h3>深色模式</h3><p>CSS 变量驱动全站主题，偏好保存到账号与 localStorage。</p></article>
+        <article class="feature"><div class="f-ico">🌙</div><h3>深色模式</h3><p>一键切换明暗主题，偏好自动保存，夜里看账也不刺眼。</p></article>
       </div>
     </section>
 
-    <section class="section" id="stack" style="padding-top:20px">
+    <section class="section" id="trust">
       <div class="section-head">
         <div>
-          <span class="tag">TECH STACK</span>
-          <h2>课程知识点，逐条落在代码里</h2>
-          <p>前端原生三件套 + DOM / BOM 深度使用，后端 Express + SQLite 七张关联表。</p>
-        </div>
-      </div>
-      <div class="stack-strip">
-        <span class="stack-pill">HTML5 <span>语义化 / 表单 / 表格</span></span>
-        <span class="stack-pill">CSS3 <span>Grid / 变量 / 动画</span></span>
-        <span class="stack-pill">JavaScript <span>ES Modules / Fetch</span></span>
-        <span class="stack-pill">DOM <span>动态渲染 / 事件委托</span></span>
-        <span class="stack-pill">BOM <span>Notification / localStorage</span></span>
-        <span class="stack-pill">Canvas <span>手写图表</span></span>
-        <span class="stack-pill">Express <span>RESTful API</span></span>
-        <span class="stack-pill">SQLite <span>外键 / 分页 / 事务</span></span>
-      </div>
-    </section>
-
-    <section class="section" id="plan" style="padding-top:20px">
-      <div class="section-head">
-        <div>
-          <span class="tag">DELIVERY</span>
-          <h2>三周交付路线</h2>
-          <p>五人分工，按周推进：选题与需求 → 数据与原型 → 联调与答辩。</p>
+          <span class="tag">YOUR DATA</span>
+          <h2>你的数据，始终由你掌控</h2>
+          <p>不锁定格式，也不藏在黑盒里。随时导出、备份，换设备也能带走。</p>
         </div>
       </div>
       <div class="grid grid-3">
-        <article class="feature"><span class="chip chip-brand">第 1 周</span><h3 style="margin-top:12px">选题与需求</h3><p>确定「个人记账与预算管理」，输出需求文档、页面清单与分工表。</p></article>
-        <article class="feature"><span class="chip chip-brand">第 2 周</span><h3 style="margin-top:12px">设计与核心接口</h3><p>完成 7 张表设计、RESTful 接口、登录鉴权与记账 CRUD。</p></article>
-        <article class="feature"><span class="chip chip-brand">第 3 周</span><h3 style="margin-top:12px">联调与交付</h3><p>图表、预算提醒、导入导出、响应式与部署，录制演示视频并答辩。</p></article>
+        <article class="feature"><div class="f-ico">📦</div><h3>完整导出</h3><p>一键导出 JSON 与 CSV，账单、账户、分类、预算都能带走。</p></article>
+        <article class="feature"><div class="f-ico">🛟</div><h3>本地快照</h3><p>重要节点手动备份，误删或换设备时可以快速恢复。</p></article>
+        <article class="feature"><div class="f-ico">🔒</div><h3>账号隔离</h3><p>每个账号的数据独立存储，登录后只能看到自己的账本。</p></article>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="section-head">
+        <div>
+          <span class="tag">FAQ</span>
+          <h2>开始之前，你可能想知道</h2>
+          <p>关于使用、数据和隐私，先把常见问题说清楚。</p>
+        </div>
+      </div>
+      <div class="feature-grid">
+        <article class="feature"><div class="f-ico">💡</div><h3>需要付费吗？</h3><p>当前版本可以直接注册使用，也可以先用演示账号体验全部功能。</p></article>
+        <article class="feature"><div class="f-ico">🔐</div><h3>数据安全吗？</h3><p>密码加密存储，账号之间数据隔离，账单支持随时导出和备份。</p></article>
+        <article class="feature"><div class="f-ico">📱</div><h3>手机上能用吗？</h3><p>支持桌面和手机浏览器，侧边栏会自动收起，表格可以横向浏览。</p></article>
+        <article class="feature"><div class="f-ico">📥</div><h3>可以导入旧账吗？</h3><p>支持 JSON / CSV 导入，系统会自动补齐分类和账户，不用从头录。</p></article>
       </div>
     </section>
 
@@ -237,7 +233,7 @@
       <div style="background:linear-gradient(135deg,#0e6f63,#083d36);border-radius:28px;padding:48px;color:#eafaf5;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;box-shadow:0 30px 60px -40px rgba(9,71,62,.9)">
         <div>
           <h2 style="font-family:var(--serif);font-size:32px;margin-bottom:8px">今天就开始，给钱一个去处</h2>
-          <p style="opacity:.75;font-size:14px">注册只要 10 秒，演示账号里已有 270 笔真实感数据。</p>
+          <p style="opacity:.75;font-size:14px">注册只要 10 秒，演示账号里已经准备好一份完整账本。</p>
         </div>
         <div class="row" style="gap:10px">
           <button class="btn btn-lg" id="ctaDemo" style="background:rgba(255,255,255,.14);border-color:transparent;color:#fff">体验演示</button>
@@ -251,10 +247,10 @@
     <div class="landing-footer-inner">
       <div class="row" style="gap:10px">
         <span class="brand-mark" style="width:30px;height:30px;font-size:15px">拾</span>
-        <div><b style="color:var(--ink)">拾光账本</b><div>Web 程序设计课程设计 · 第 17 组</div></div>
+        <div><b style="color:var(--ink)">拾光账本</b><div>个人记账与预算管理</div></div>
       </div>
-      <div>HTML5 · CSS3 · 原生 JavaScript · Express · SQLite</div>
-      <div>© 2026 拾光账本 · 仅用于课程学习</div>
+      <div>数据可导出 · 无广告 · 持续更新</div>
+      <div>© 2026 拾光账本</div>
     </div>
   </footer>
 
