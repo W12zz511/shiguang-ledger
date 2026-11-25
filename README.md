@@ -323,6 +323,13 @@ railway ssh -- node data/db.js users
 railway ssh -- node data/db.js counts
 ```
 
+> Railway 容器以 `node` 用户运行。通过 SSH 执行 `reset.js` 等写入操作后，数据库文件可能变成 `root` 所有，应用会报 `attempt to write a readonly database`。修复并重启：
+>
+> ```bash
+> railway ssh -- chown -R node:node /app/data
+> railway redeploy --yes
+> ```
+
 换一台机器或卷被重建时，重新上传一次：
 
 ```bash
