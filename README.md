@@ -7,7 +7,7 @@
 
 **演示账号：`demo` / `123456`**（已内置 257 笔近 5 个月流水、4 个账户、16 个分类、5 条预算与 4 条定期账单）
 
-**在线演示（Railway）**：<https://shiguang-ledger-production.up.railway.app>  
+**在线演示（Railway）**：<https://shiguang-ledger.up.railway.app>  
 已挂载 500MB 持久卷 `/app/data`，重新部署后数据仍在；HTTPS 由 Railway 自动提供。
 
 | 总览 | 账单明细 |
@@ -485,7 +485,7 @@ npm run e2e     # 21 项浏览器断言（需先 npm start）
 
 ## 9. 部署
 
-**当前线上实例**：<https://shiguang-ledger-production.up.railway.app>（Railway，Node 24，持久卷 `/app/data`）
+**当前线上实例**：<https://shiguang-ledger.up.railway.app>（Railway，Node 24，持久卷 `/app/data`）
 
 ### 方案 A：Docker（推荐）
 
