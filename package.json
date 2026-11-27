@@ -2,7 +2,7 @@
   "name": "shiguang-ledger",
   "version": "1.0.0",
   "private": true,
-  "description": "拾光账本 · 个人记账与预算管理系统（Web 程序设计课程期末小组项目）",
+  "description": "拾光账本 · 个人记账与预算管理系统",
   "main": "server/index.js",
   "scripts": {
     "start": "node server/index.js",
@@ -21,7 +21,7 @@
     "chart",
     "ledger"
   ],
-  "author": "Web 课程设计第 17 组",
+  "author": "Shiguang Ledger",
   "license": "MIT",
   "engines": {
     "node": ">=24.0.0"

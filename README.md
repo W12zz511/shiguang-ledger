@@ -1,11 +1,11 @@
 # 拾光账本 · 个人记账与预算管理
 
-> Web 程序设计课程期末小组项目 · 第 17 组  
-> HTML5 + CSS3 + 原生 JavaScript（ES Modules）+ Node.js / Express + SQLite
+> 一个安静、可导出的个人记账与预算工作台。  
+> 原生 JavaScript（ES Modules）+ Node.js / Express + SQLite
 
 拾光账本是一个「记得住、看得懂、管得住」的个人记账与预算管理系统。前端不使用任何框架与图表库，所有页面、图表、拖拽与动效均由原生 DOM / Canvas 实现；后端提供完整 RESTful API、登录鉴权与 7 张关联表。
 
-**演示账号：`demo` / `123456`**（已内置 约 250 笔近 5 个月流水、4 个账户、16 个分类、5 条预算与 4 条定期账单）
+**演示账号：`demo` / `123456`**（已内置 257 笔近 5 个月流水、4 个账户、16 个分类、5 条预算与 4 条定期账单）
 
 **在线演示（Railway）**：<https://shiguang-ledger-production.up.railway.app>  
 已挂载 500MB 持久卷 `/app/data`，重新部署后数据仍在；HTTPS 由 Railway 自动提供。
@@ -29,12 +29,9 @@
 - [5. 数据库设计](#5-数据库设计)
 - [6. API 一览](#6-api-一览)
 - [7. 关键实现](#7-关键实现)
-- [8. 课程知识点对照](#8-课程知识点对照)
-- [9. 测试与验收](#9-测试与验收)
-- [10. 部署](#10-部署)
-- [11. 团队分工](#11-团队分工)
-- [12. 交付清单](#12-交付清单)
-- [13. 已知限制](#13-已知限制)
+- [8. 测试](#8-测试)
+- [9. 部署](#9-部署)
+- [10. 已知限制](#10-已知限制)
 
 ---
 
@@ -83,7 +80,7 @@ npm start
 
 ## 2. 功能清单
 
-共 **20 项**可交互功能，覆盖作业要求的「≥15 个功能 + 完整 CRUD + 动态交互」。
+共 **22 项**可交互功能，覆盖记账、预算、报表、定期账单与数据管理。
 
 | # | 模块 | 功能 | 实现要点 |
 | --- | --- | --- | --- |
@@ -140,7 +137,7 @@ npm start
 - 环境变量 `.env`、`.env.example`
 - 自动化测试（API 冒烟 + 浏览器 E2E）
 - Docker / docker-compose 部署
-- Git 分支规范与提交规范（见 `docs/分工说明.md`）
+- Git 提交建议使用 `feat/`、`fix/`、`docs/` 前缀
 
 ---
 
@@ -185,7 +182,7 @@ web/
 │  ├─ smoke.js                # API 冒烟测试
 │  ├─ e2e.mjs                 # CDP 浏览器端到端测试
 │  └─ probe.mjs               # 页面尺寸/截图探针
-├─ docs/                      # 需求、数据库、接口、分工、录屏、PPT、答辩
+├─ docs/                      # 数据库设计、接口文档、部署指南、界面截图
 ├─ data/                      # SQLite 数据文件（git 忽略）
 ├─ Dockerfile
 ├─ docker-compose.yml
@@ -442,30 +439,9 @@ applyBalance(new.account.id, new.type === 'income' ? new.amount : -new.amount);
 
 ---
 
-## 8. 课程知识点对照
+## 8. 测试
 
-| 知识点 | 覆盖方式 | 主要代码位置 |
-| --- | --- | --- |
-| HTML 语义化 | `header/nav/main/section/article/footer/table/form` | `public/index.html`、`public/app.html`、各视图 |
-| 多媒体 | 真实界面截图 `<img>`、Emoji 图标、Canvas 图形 | `public/index.html`、`public/assets/` |
-| 表单元素 | 登录、记账、账户、分类、预算、定期、筛选 | `public/js/forms.js`、`views/*.js` |
-| 表格 | 账单明细表、汇总表头 | `views/transactions.js` |
-| CSS 布局 | Grid + Flex 双布局、卡片系统 | `public/css/style.css` |
-| 响应式 | 1180 / 1024 / 720 / 560 / 420 五档断点 | `style.css`、`extras.css` |
-| 动画 | 轮播、骨架屏、Toast、弹窗、进度条、数字计数 | `style.css`、`landing.js` |
-| 变量主题 | 亮/暗两套 CSS 变量 | `style.css`、`ui.js` |
-| JS 基础 | 数组/对象、事件、异步、模块化、防抖 | `public/js/*.js` |
-| DOM | 动态创建/删除节点、事件委托、表单校验、遍历 | `views/*.js`、`ui.js` |
-| BOM | localStorage、sessionStorage、Notification、定时器、location/history、print、scrollY/scrollTo | `ui.js`、`app.js`、`settings.js`、`recurring.js` |
-| 数据库 | 7 张关联表、外键、事务、索引、分页、聚合 | `db/schema.sql`、`server/db.js`、`routes/*.js` |
-| 前后端交互 | RESTful API、Fetch、鉴权、错误处理、CSV/JSON | `public/js/api.js`、`server/routes/*` |
-| 动效 | 轮播、图表动画、拖拽、弹窗、倒计时 | `landing.js`、`charts.js`、`views/categories.js` |
-
----
-
-## 9. 测试与验收
-
-### 9.1 自动化测试
+### 8.1 自动化测试
 
 ```bash
 npm test        # 28 项后端接口断言，自动使用独立数据库
@@ -476,7 +452,7 @@ npm run e2e     # 21 项浏览器断言（需先 npm start）
 
 `npm run e2e` 通过 Chrome DevTools Protocol 驱动本机 Edge/Chrome，逐页渲染 9 个视图、打开记账弹窗、真实新增并删除一笔账单、切换深色模式与移动端，并收集控制台异常。最近一次结果：**21 项全部通过，页面错误 0**。
 
-### 9.2 手工验收清单
+### 8.2 手工验收清单
 
 - [x] 注册新账号 → 自动生成 4 个账户与 16 个分类
 - [x] 记一笔支出 → 账户余额减少、总览与图表同步
@@ -493,7 +469,7 @@ npm run e2e     # 21 项浏览器断言（需先 npm start）
 - [x] localStorage 备份 / 恢复 / 下载
 - [x] 手机宽度（390px）无横向滚动
 
-### 9.3 截图
+### 8.3 截图
 
 更多界面截图位于 [`docs/screenshots`](docs/screenshots)：
 
@@ -507,7 +483,7 @@ npm run e2e     # 21 项浏览器断言（需先 npm start）
 
 ---
 
-## 10. 部署
+## 9. 部署
 
 **当前线上实例**：<https://shiguang-ledger-production.up.railway.app>（Railway，Node 24，持久卷 `/app/data`）
 
@@ -545,40 +521,9 @@ Nginx 反向代理与 HTTPS 配置、备份脚本见 [`docs/部署指南.md`](do
 
 ---
 
-## 11. 团队分工
+## 10. 已知限制
 
-| 成员（学号） | 角色 | 主要工作 | 占比 |
-| --- | --- | --- | --- |
-| 王鑫祺（240403011） | 组长 / 后端 | 架构、鉴权、部署、代码评审 | 20% |
-| 刘谦（240403043） | 后端 | 数据库、账单/预算/定期接口、测试 | 20% |
-| 郑浩然（240403041） | 前端 | 路由、总览、Canvas 图表、报表 | 20% |
-| 白佳树（240410039） | 前端 | 记账、日历、分类拖拽、定期页面 | 20% |
-| 陈卓（240410007） | 设计 / 文档 | 视觉、响应式、落地页、PPT、录屏 | 20% |
-
-详细任务拆解、Git 分支规范、提交记录规划见 [`docs/分工说明.md`](docs/分工说明.md)。
-
----
-
-## 12. 交付清单
-
-- [x] 源代码（Express + SQLite + 原生前端）
-- [x] `README.md`、数据库 SQL（`db/schema.sql`）、`.env.example`
-- [x] 需求文档、数据库设计、接口文档（`docs/`）
-- [x] 原型图与页面结构（`docs/原型图.md`）
-- [x] 在线访问链接：<https://shiguang-ledger-production.up.railway.app>
-- [x] PPT（`docs/拾光账本-课程设计.pptx`）与 PDF（`docs/拾光账本-课程设计.pdf`）
-- [x] 录屏脚本（`docs/录屏脚本.md`，5–10 分钟）
-- [x] 核心代码讲解卡（`docs/核心代码讲解.md`，录屏 2 分 30 秒）
-- [ ] 录屏 MP4（按脚本录制后放入 `docs/录屏.mp4`）
-- [x] 分工说明（`docs/分工说明.md`）
-- [x] 答辩问答（`docs/答辩问答.md`）
-- [x] 答辩讲稿（`docs/答辩讲稿.md` / `docs/答辩讲稿.docx`）
-
----
-
-## 13. 已知限制
-
-1. SQLite 为单写者模型，适合个人/课程规模；高并发场景应迁移 MySQL/PostgreSQL。
+1. SQLite 为单写者模型，适合个人/小团队规模；高并发场景应迁移 MySQL/PostgreSQL。
 2. 无多端实时同步；同一账号多设备需要手动刷新。
 3. 汇率接口可能因网络不可用而降级为内置演示汇率，页面会标注来源。
 4. 导入采用合并模式，同一文件重复导入会产生重复流水（页面已提示）。
@@ -588,4 +533,4 @@ Nginx 反向代理与 HTTPS 配置、备份脚本见 [`docs/部署指南.md`](do
 
 ## License
 
-MIT · 仅用于课程学习与演示。
+MIT
