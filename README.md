@@ -568,6 +568,7 @@ Nginx 反向代理与 HTTPS 配置、备份脚本见 [`docs/部署指南.md`](do
 - [x] 在线访问链接：<https://shiguang-ledger-production.up.railway.app>
 - [x] PPT（`docs/拾光账本-课程设计.pptx`）与 PDF（`docs/拾光账本-课程设计.pdf`）
 - [x] 录屏脚本（`docs/录屏脚本.md`，5–10 分钟）
+- [x] 核心代码讲解卡（`docs/核心代码讲解.md`，录屏 2 分 30 秒）
 - [ ] 录屏 MP4（按脚本录制后放入 `docs/录屏.mp4`）
 - [x] 分工说明（`docs/分工说明.md`）
 - [x] 答辩问答（`docs/答辩问答.md`）
