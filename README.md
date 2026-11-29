@@ -7,6 +7,8 @@
 
 **演示账号：`demo` / `123456`**（已内置 257 笔近 5 个月流水、4 个账户、16 个分类、5 条预算与 4 条定期账单）
 
+> 演示数据默认冻结在 `2026-11-25`，每次重置后流水、预算和截图保持一致；可用 `DEMO_END_DATE` 环境变量覆盖。
+
 **在线演示（Railway）**：<https://shiguang-ledger.up.railway.app>  
 已挂载 500MB 持久卷 `/app/data`，重新部署后数据仍在；HTTPS 由 Railway 自动提供。
 
@@ -323,7 +325,7 @@ railway ssh -- node data/db.js counts
 > Railway 容器以 `node` 用户运行。通过 SSH 执行 `reset.js` 等写入操作后，数据库文件可能变成 `root` 所有，应用会报 `attempt to write a readonly database`。修复并重启：
 >
 > ```bash
-> railway ssh -- chown -R node:node /app/data
+> railway ssh -- chown -R 1000:1000 /app/data
 > railway redeploy --yes
 > ```
 

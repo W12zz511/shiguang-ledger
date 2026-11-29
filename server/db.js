@@ -162,6 +162,10 @@ function seedDemo() {
   const existing = get("SELECT id FROM users WHERE username = 'demo'");
   if (existing) return existing.id;
 
+  // 演示数据固定到同一天，保证每次重置后的流水、预算和截图一致
+  const demoEndDate = process.env.DEMO_END_DATE || '2026-11-25';
+  const demoEnd = new Date(`${demoEndDate}T12:00:00`);
+
   const { hashPassword } = require('./auth');
   const { salt, hash } = hashPassword('123456');
   const { id: userId } = run(
@@ -176,7 +180,7 @@ function seedDemo() {
   const byName = (name) => expenseCats.find((c) => c.name === name) || expenseCats[expenseCats.length - 1];
 
   const rnd = mulberry32(20241105);
-  const today = new Date();
+  const today = demoEnd;
   const insertTx = (accountId, categoryId, type, amount, note, dateStr) => {
     run(
       `INSERT INTO transactions (user_id, account_id, category_id, type, amount, note, occurred_at)
@@ -217,7 +221,7 @@ function seedDemo() {
   }
 
   // 本月预算
-  const now = new Date();
+  const now = demoEnd;
   const year = now.getFullYear();
   const month = now.getMonth() + 1;
   const budgetRows = [[0, 6000], [byName('餐饮').id, 1800], [byName('交通').id, 500],
